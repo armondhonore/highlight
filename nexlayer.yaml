@@ -2,25 +2,13 @@ application:
   name: highlight
   pods:
   - name: app
-    image: ghcr.io/highlight/highlight/backend:latest
+    image: ghcr.io/highlight/highlight-frontend:latest
     path: /
     servicePorts:
-    - 8082
+    - 3000
     vars:
+      SSL: "false"
       REACT_APP_FRONTEND_URI: "https://relaxed-weasel-highlight.cloud.nexlayer.ai"
-      PSQL_HOST: "postgres.pod"
-      PSQL_DB: "highlight"
-      PSQL_USER: "highlight"
-      PSQL_PASSWORD: "highlight"
-  - name: postgres
-    image: postgres:16-alpine
-    servicePorts:
-    - 5432
-    vars:
-      POSTGRES_DB: highlight
-      POSTGRES_USER: highlight
-      POSTGRES_PASSWORD: highlight
-    volumes:
-    - name: highlight-db
-      mountPath: /var/lib/postgresql/data
-      size: 10Gi
+      REACT_APP_PRIVATE_GRAPH_URI: "https://relaxed-weasel-highlight.cloud.nexlayer.ai/private"
+      REACT_APP_PUBLIC_GRAPH_URI: "https://relaxed-weasel-highlight.cloud.nexlayer.ai/public"
+      REACT_APP_AUTH_MODE: "password"
