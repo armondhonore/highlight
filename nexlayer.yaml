@@ -13,7 +13,7 @@ application:
       PSQL_USER: "highlight"
       PSQL_PASSWORD: "highlight"
   - name: postgres
-    image: postgres:16-alpine
+    image: mirror.gcr.io/library/postgres:16-alpine
     servicePorts:
     - 5432
     vars:
